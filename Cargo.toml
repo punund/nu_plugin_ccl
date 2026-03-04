@@ -1,11 +1,22 @@
 [package]
 name = "nu_plugin_ccl"
-version = "0.1.0"
+version = "0.1.0+0.111.0"
 edition = "2024"
+description = "A Nushell plugin for CCL format support"
+repository = "https://github.com/punund/nu_plugin_ccl"
+license = "MIT"
+keywords = ["nushell", "plugin"]
+categories = ["command-line-utilities"]
 
 [dependencies]
-nu-plugin = "0.110.0"
-nu-protocol = "0.110.0"
+nu-plugin = "0.111.0"
+nu-protocol = "0.111.0"
 serde = "1.0"
 serde_ccl = "0.1.2"
 serde_json = "1.0.149"
+
+[profile.release]
+opt-level = "z"     # Optimize for size
+lto = true          # Enable Link Time Optimization
+codegen-units = 1   # Better optimization, slower build
+panic = "abort"     # Reduces binary size by removing stack unwinding
